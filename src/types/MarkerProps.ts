@@ -45,6 +45,12 @@ export interface MarkerProps<T = Record<string, unknown>> {
   zIndex?: number;
 
   /**
+   * Keeps the marker on the map but out of the fitted frame: it shows up once the user zooms out.
+   * When every marker is excluded, nothing is fitted.
+   */
+  excludeFromFitBounds?: boolean;
+
+  /**
    * Pointer events control for the marker.
    */
   pointerEvents?: string;

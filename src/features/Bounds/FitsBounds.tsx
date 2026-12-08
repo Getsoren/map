@@ -68,7 +68,7 @@ const extractCoordsFromFeatures = (input?: FeatureCollection<Geometry> | Feature
  * 4. Reacts to changes via `animationKey` — prevents redundant animations on repeated renders.
  *
  * Props:
- * - `markers`: array of marker objects (`{ id, lat, lng }`) to fit into view.
+ * - `markers`: array of marker objects (`{ id, lat, lng }`) to fit into view; one flagged `excludeFromFitBounds` is left out.
  * - `features`: GeoJSON data (Feature, FeatureCollection, or array of Features).
  * - `padding`: padding (px) around fitted bounds (default: 50).
  * - `duration`: animation duration in ms (default: 1000).
@@ -98,7 +98,8 @@ const FitBounds = ({
   const { current: map } = useMap();
   const previousKey = useRef<string>("");
 
-  const validMarkers = useMemo(() => markers.filter(isValidMarker), [markers]);
+  // An excluded marker is still rendered by the map: it only stays out of the frame
+  const validMarkers = useMemo(() => markers.filter(isValidMarker).filter((marker) => !marker.excludeFromFitBounds), [markers]);
   const featureCoords = useMemo(() => extractCoordsFromFeatures(features), [features]);
 
   const bounds = useMemo(() => {

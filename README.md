@@ -195,16 +195,17 @@ Main map component that handles:
 
 ### Marker Props (`MarkerProps`)
 
-| Prop            | Type                  | Required | Description                   |
-|-----------------|-----------------------|----------|-------------------------------|
-| `id`            | `string \| number`    | ✅        | Unique marker identifier      |
-| `lng`           | `number`              | ✅        | Longitude coordinate          |
-| `lat`           | `number`              | ✅        | Latitude coordinate           |
-| `Tooltip`       | `ReactNode`           | -        | Content for popup/tooltip     |
-| `IconComponent` | `React.ComponentType` | -        | Custom React icon component   |
-| `iconProps`     | `object`              | -        | Props passed to IconComponent |
-| `color`         | `string`              | -        | Marker color (MUI palette)    |
-| `variant`       | `string`              | -        | Marker style variant          |
+| Prop                   | Type                  | Required | Description                             |
+|------------------------|-----------------------|----------|-----------------------------------------|
+| `id`                   | `string \| number`    | ✅        | Unique marker identifier                |
+| `lng`                  | `number`              | ✅        | Longitude coordinate                    |
+| `lat`                  | `number`              | ✅        | Latitude coordinate                     |
+| `Tooltip`              | `ReactNode`           | -        | Content for popup/tooltip               |
+| `IconComponent`        | `React.ComponentType` | -        | Custom React icon component             |
+| `iconProps`            | `object`              | -        | Props passed to IconComponent           |
+| `color`                | `string`              | -        | Marker color (MUI palette)              |
+| `variant`              | `string`              | -        | Marker style variant                    |
+| `excludeFromFitBounds` | `boolean`             | -        | Shown, but left out of the fitted frame |
 
 **Example with custom icon:**
 ```tsx
