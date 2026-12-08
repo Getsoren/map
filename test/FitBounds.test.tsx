@@ -79,4 +79,29 @@ describe("🧭 FitBounds", () => {
     expect(flyTo).toHaveBeenCalledTimes(1);
     expect(flyTo.mock.calls[0][0].zoom).toBe(12);
   });
+
+  test("excluded markers stay out of the fitted frame", () => {
+    render(<FitBounds markers={[...TWO_MARKERS, { excludeFromFitBounds: true, id: "far", lat: 43.3, lng: 5.4 }]} />);
+
+    expect(fitBounds).toHaveBeenCalledTimes(1);
+    expect(fitBounds.mock.calls[0][0]).toEqual([
+      [4.85, 45.75],
+      [4.86, 45.76],
+    ]);
+  });
+
+  test("a single marker left in the frame → flyTo on it", () => {
+    render(<FitBounds markers={[...ONE_MARKER, { excludeFromFitBounds: true, id: "far", lat: 43.3, lng: 5.4 }]} />);
+
+    expect(flyTo).toHaveBeenCalledTimes(1);
+    expect(flyTo.mock.calls[0][0].center).toEqual([4.85, 45.75]);
+    expect(fitBounds).not.toHaveBeenCalled();
+  });
+
+  test("every marker excluded → the camera is left alone", () => {
+    render(<FitBounds markers={TWO_MARKERS.map((marker) => ({ ...marker, excludeFromFitBounds: true }))} />);
+
+    expect(fitBounds).not.toHaveBeenCalled();
+    expect(flyTo).not.toHaveBeenCalled();
+  });
 });
