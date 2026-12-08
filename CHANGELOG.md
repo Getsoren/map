@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.12.0](https://github.com/getsoren/map/compare/1.11.2...1.12.0) (2026-12-08)
+
+
+### ✨ Features
+
+* let a marker stay on the map without being fitted in the bounds ([#13](https://github.com/getsoren/map/issues/13)) ([5a9e64b](https://github.com/getsoren/map/commit/5a9e64b4eeb87f4b709284560c711d3a6f2ced13))
+
 ## [1.11.2](https://github.com/getsoren/map/compare/1.11.1...1.11.2) (2026-11-09)
 
 
